@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF 压缩工具</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+          <polyline points="10 9 9 9 8 9"/>
+        </svg>
+        <h1>PDF 压缩工具</h1>
+      </div>
+      <p class="tagline">拖拽或选择 PDF 文件，一键压缩</p>
+    </header>
+
+    <main class="main">
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" accept=".pdf" hidden>
+        <div class="dropzone-content">
+          <div class="dropzone-icon">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </div>
+          <p class="dropzone-text">拖拽 PDF 到此处</p>
+          <p class="dropzone-sub">或</p>
+          <button class="btn btn-primary" id="selectBtn">选择文件</button>
+        </div>
+      </div>
+
+      <div class="result-panel hidden" id="resultPanel">
+        <div class="result-header">
+          <span class="result-icon">✓</span>
+          <span>压缩完成</span>
+        </div>
+        <div class="result-stats">
+          <div class="stat">
+            <span class="stat-label">原文件</span>
+            <span class="stat-value" id="originalSize">-</span>
+          </div>
+          <div class="stat-arrow">→</div>
+          <div class="stat">
+            <span class="stat-label">压缩后</span>
+            <span class="stat-value highlight" id="compressedSize">-</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">减少</span>
+            <span class="stat-value saved" id="savedPercent">-</span>
+          </div>
+        </div>
+        <button class="btn btn-success" id="downloadBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          下载压缩后的 PDF
+        </button>
+        <button class="btn btn-ghost" id="compressMore">继续压缩其他文件</button>
+      </div>
+
+      <div class="loading-panel hidden" id="loadingPanel">
+        <div class="spinner"></div>
+        <p>正在压缩，请稍候...</p>
+      </div>
+
+      <div class="error-panel hidden" id="errorPanel">
+        <div class="error-icon">!</div>
+        <p class="error-msg" id="errorMsg"></p>
+        <button class="btn btn-ghost" id="retryBtn">重试</button>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+# 构建产物
+*.exe
+*.dll
+*.so
+*.dylib
+/build/
+/dist/
+
+# Wails 构建缓存
+.wails/
+
+# Go
+*.test
+*.out
+go.work
+
+# 系统与 IDE
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+*.suo
+*.user
+
+# 临时文件
+*.tmp
+*.temp
+*.log
