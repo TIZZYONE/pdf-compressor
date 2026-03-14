@@ -24,7 +24,12 @@ Thumbs.db
 *.suo
 *.user
 
-# 临时文件
+# 临时文件与运行时
 *.tmp
 *.temp
 *.log
+/log/
+
+# 上传服务
+upload-server/uploads/
+/upload-server

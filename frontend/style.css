@@ -85,6 +85,47 @@ body::before {
   align-items: center;
 }
 
+.options-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  width: 100%;
+}
+.option-label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.options-row select {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+.dropzone-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.btn-secondary {
+  background: var(--bg-hover);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent-light);
+}
+.btn-small {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
 /* Dropzone */
 .dropzone {
   width: 100%;
@@ -255,6 +296,59 @@ body::before {
   font-size: 1.2rem;
 }
 
+.result-warning {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: -8px 0 16px;
+  text-align: center;
+}
+
+.batch-results {
+  width: 100%;
+  max-height: 240px;
+  overflow-y: auto;
+  margin-bottom: 16px;
+  text-align: left;
+}
+.batch-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--bg-hover);
+  border-radius: 8px;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+.batch-warning {
+  width: 100%;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+.batch-item-error {
+  background: rgba(239, 68, 68, 0.1);
+}
+.batch-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.batch-stat {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.batch-stat .saved {
+  color: var(--success);
+}
+.batch-error {
+  color: var(--error);
+  font-size: 0.85rem;
+}
+
 /* Loading */
 .loading-panel {
   width: 100%;
@@ -313,4 +407,20 @@ body::before {
 
 .hidden {
   display: none !important;
+}
+
+/* 不显眼的联系提示：右下角小字，悬停显示完整信息 */
+.contact-hint {
+  position: fixed;
+  bottom: 10px;
+  right: 14px;
+  font-size: 12px;
+  color: var(--text-muted);
+  opacity: 0.65;
+  cursor: default;
+  user-select: none;
+  z-index: 9999;
+}
+.contact-hint:hover {
+  opacity: 1;
 }
